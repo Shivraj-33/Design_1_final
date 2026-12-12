@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-porcelain: #F7F8F6;
+  --color-porcelain-deep: #ECEFE9;
+  --color-surface: #FFFFFF;
+  --color-surface-tint: #F2F4F0;
+  --color-forest-abyss: #081712;
+  --color-forest-deep: #0D221B;
+  --color-forest-mid: #15352B;
+  --color-forest-rich: #1D4639;
+  --color-lime: #BFE84C;
+  --color-lime-bright: #D3F472;
+  --color-moss: #2C6214;
+  --color-moss-deep: #204A0D;
+  --color-ink: #111916;
+  --color-ink-muted: #4C5A54;
+  --color-danger: #B42318;
+
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #F7F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #ECEFE9;
+  --bg-surface-tint: #F2F4F0;
+  --bg-dark-abyss: #081712;
+  --bg-dark-primary: #0D221B;
+  --bg-dark-elevated: #15352B;
+  --accent-lime: #BFE84C;
+  --accent-lime-bright: #D3F472;
+  --accent-moss: #2C6214;
+  --accent-moss-deep: #204A0D;
+  --text-primary: #111916;
+  --text-muted: #4C5A54;
+  --text-on-dark: #F7F8F6;
+  --border-subtle: rgba(13, 34, 27, 0.12);
+  --border-strong: rgba(13, 34, 27, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.45rem;
+  font-weight: 600;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.7rem;
+  margin-top: 0.15rem;
+  color: var(--accent-moss);
+}
+
+/* Subtle architectural paper grain overlay for dark hero & spotlight bands */
+.editorial-grain {
+  background-image: radial-gradient(rgba(211, 244, 114, 0.09) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@media print {
+  body.printing-cv * {
+    visibility: hidden;
+  }
+  body.printing-cv #cv-print-sheet,
+  body.printing-cv #cv-print-sheet * {
+    visibility: visible;
+  }
+  body.printing-cv #cv-print-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+}

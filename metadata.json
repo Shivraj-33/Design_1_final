@@ -1,0 +1,8 @@
+{
+  "name": "Remix Design 1",
+  "description": "Premium academic editorial and executive leadership portfolio prototype for Prof. (Dr.) Devidas B. Bharati, Director, Ph.D. Research Guide, and Author.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
